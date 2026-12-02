@@ -14,6 +14,7 @@
 #pragma comment(lib, "Shlwapi.lib")
 
 ini_t* g_Config = NULL;
+void InitializeIERedirect(void);
 HMODULE g_GfLLmodule = NULL;
 bool g_InitializedModule = false;
 
@@ -48,7 +49,7 @@ void InitializeGfLL()
 {
     // load config because we need it further in msidcrl stuff
     char msidcrl_path[MAX_PATH];
-    GetModuleFileNameA(GetModuleHandleA("msidcrl40.dll"), msidcrl_path, MAX_PATH);
+    GetModuleFileNameA(g_GfLLmodule, msidcrl_path, MAX_PATH);
     PathRemoveFileSpecA(msidcrl_path);
     char config_path[MAX_PATH];
     sprintf_s(config_path, MAX_PATH, "%s/patcher_conf.ini", msidcrl_path);
@@ -62,6 +63,7 @@ void InitializeGfLL()
     MH_Initialize();
     InitializeWinSock();
     InitializeWinHTTP();
+    InitializeIERedirect();
     MH_CreateHookApi(L"shlwapi.dll", "PathStripPathW", (LPVOID)PathStripPathW_new, (LPVOID*)&PathStripPathW_orig);
     MH_EnableHook(MH_ALL_HOOKS);
 
@@ -86,7 +88,7 @@ bool IsCurrentProcessGfWL()
 
     // read and iterate over the DLL import table
     IMAGE_DATA_DIRECTORY importData = ntHeader->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
-    if (importData.VirtualAddress == NULL)
+    if (importData.VirtualAddress == 0)
         return false;
     PIMAGE_IMPORT_DESCRIPTOR importDesc = (PIMAGE_IMPORT_DESCRIPTOR)(procPtr + importData.VirtualAddress);
     int numImports = importData.Size / sizeof(IMAGE_IMPORT_DESCRIPTOR);

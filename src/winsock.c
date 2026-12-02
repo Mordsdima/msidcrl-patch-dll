@@ -1,4 +1,5 @@
 #define WIN32_LEAN_AND_MEAN
+#define _WINSOCK_DEPRECATED_NO_WARNINGS
 #define _CRT_SECURE_NO_WARNINGS
 #include <windows.h>
 #include <WinSock2.h>
@@ -242,4 +243,5 @@ bool InitializeWinSock()
 	MH_CreateHookApi(L"ws2_32.dll", "WSALookupServiceNextA", (LPVOID)WSALookupServiceNextA_hook, (LPVOID*)&WSALookupServiceNextA_orig);
 	MH_CreateHookApi(L"ws2_32.dll", "WSALookupServiceEnd", (LPVOID)WSALookupServiceEnd_hook, (LPVOID*)&WSALookupServiceEnd_orig);
 	MH_CreateHookApi(L"ws2_32.dll", "WSAIoctl", (LPVOID)WSAIoctl_hook, (LPVOID*)&WSAIoctl_orig);
+	return true;
 }

@@ -54,4 +54,5 @@ bool InitializeWinHTTP()
 	MH_CreateHookApi(L"winhttp.dll", "WinHttpConnect", (LPVOID)WinHttpConnect_hook, (LPVOID*)&WinHttpConnect_orig);
 	//MH_CreateHookApi(L"wininet.dll", "InternetConnectA", (LPVOID)InternetConnectA_hook, (LPVOID*)&InternetConnectA_orig);
 	MH_CreateHookApi(L"wininet.dll", "InternetConnectW", (LPVOID)InternetConnectW_hook, (LPVOID*)&InternetConnectW_orig); // here bcuz its only http stuff
+	return true;
 }
